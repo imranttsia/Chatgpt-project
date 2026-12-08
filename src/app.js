@@ -13,7 +13,7 @@ document.querySelectorAll('[data-icon]').forEach(element => {
 });
 
 const categories = {
-  Groceries: ['shopping-basket', 'mint'],
+  Groceries: ['shopping-basket', 'crimson'],
   Dining: ['coffee', 'peach'],
   Household: ['house', 'lilac'],
   Health: ['pill', 'rose'],
