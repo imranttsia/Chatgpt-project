@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#173d31">
+  <title>Receipt Stash</title>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <button class="brand" data-view="overview" aria-label="Receipt Stash overview">
+        <span class="brand-mark" data-icon="receipt"></span><span>Receipt<span class="brand-accent">Stash</span></span>
+      </button>
+      <nav aria-label="Workspace">
+        <div class="nav-label">WORKSPACE</div>
+        <button class="nav-link" data-view="overview"><span data-icon="layout-grid"></span><span>Overview</span></button>
+        <button class="nav-link" data-view="receipts"><span data-icon="receipt-text"></span><span>All receipts</span></button>
+        <button class="nav-link" data-view="categories"><span data-icon="tags"></span><span>Categories</span></button>
+      </nav>
+      <div class="local-card">
+        <span class="local-icon" data-icon="shield-check"></span>
+        <div><strong>Stored on this device</strong><p>Your receipts stay in this browser.</p></div>
+      </div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <div class="breadcrumbs"><span class="crumb-home">Workspace <span data-icon="chevron-right"></span></span><span id="breadcrumb">Overview</span></div>
+        <button class="button primary top-add" data-add disabled><span data-icon="plus"></span> Add receipt</button>
+      </header>
+      <main id="main" aria-busy="true">
+        <div class="page-heading">
+          <div><h1 id="page-title">Overview</h1><p id="page-description">A clear view of what you’ve spent and what you’ve saved.</p></div>
+          <div class="heading-meta"><span id="sample-badge" class="sample-badge" hidden>Sample data</span><div id="today" class="date-chip"><span data-icon="calendar-days"></span><time></time></div></div>
+        </div>
+        <section id="overview-content" aria-label="Spending overview">
+          <div class="hero">
+            <div class="hero-copy">
+              <h2>Small slips.<br>Big picture.</h2>
+              <p>Keep grocery bills, everyday purchases, and important receipts together.</p>
+              <button class="button hero-button" data-add disabled><span data-icon="upload"></span> Upload a receipt</button>
+            </div>
+          </div>
+          <div class="stats">
+            <article class="stat"><div class="stat-icon mint" data-icon="wallet"></div><div><p>Spent this month</p><strong id="monthly-total">—</strong></div></article>
+            <article class="stat"><div class="stat-icon peach" data-icon="receipt-text"></div><div><p>Receipts saved</p><strong id="receipt-count">—</strong></div></article>
+            <article class="stat"><div class="stat-icon lilac" data-icon="layers"></div><div><p>Categories used</p><strong id="category-count">—</strong></div></article>
+          </div>
+        </section>
+        <section id="category-content" hidden aria-label="Receipt categories"><div id="category-grid" class="category-grid"></div></section>
+        <section id="receipt-content" class="receipt-panel" aria-labelledby="section-title">
+          <div class="panel-heading">
+            <div><h2 id="section-title">Recent receipts</h2><p id="section-description">Find and manage your saved receipts.</p></div>
+            <button class="button secondary" id="export" title="Export matching receipt details" disabled><span data-icon="download"></span> Export CSV</button>
+          </div>
+          <div class="toolbar">
+            <label class="search"><span data-icon="search"></span><input id="search" type="search" aria-label="Search receipts" placeholder="Search receipts…"></label>
+            <label class="filter"><span data-icon="list-filter"></span><select id="category-filter" aria-label="Filter by category"></select></label>
+          </div>
+          <div id="demo-notice" class="demo-notice" hidden><span>Showing sample receipts. Your saved receipts are tracked separately.</span><button id="dismiss-demo" type="button">Hide samples</button></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">Merchant</th><th scope="col" class="table-date"><button id="date-sort" aria-label="Sort by date, newest first">Date <span data-icon="arrow-down"></span></button></th><th scope="col" class="table-category">Category</th><th scope="col" class="table-amount">Amount</th><th scope="col"><span class="sr-only">Details</span></th></tr></thead>
+              <tbody id="receipt-rows"></tbody>
+            </table>
+          </div>
+          <div id="empty" class="empty" hidden></div>
+          <div class="table-footer"><span id="results" aria-live="polite">Loading receipts…</span><button class="link-button" id="view-all" data-view="receipts" hidden>View all receipts <span data-icon="arrow-right"></span></button></div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <dialog id="receipt-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-heading"><div><h2 id="dialog-title">Add receipt</h2><p id="dialog-description">Save a purchase to your stash.</p></div><button class="icon-button" id="close-dialog" type="button" aria-label="Close" data-icon="x"></button></div>
+    <form id="receipt-form">
+      <label class="field">Merchant<input name="merchant" required maxlength="100" placeholder="e.g. Grocery store"></label>
+      <div class="form-grid">
+        <label class="field">Date<input name="date" type="date" required></label>
+        <div class="field"><label for="receipt-category">Category</label><select id="receipt-category" name="category" required></select></div>
+        <label class="field">Amount<input name="amount" type="number" required min="0" max="999999999.99" step="0.01" inputmode="decimal" placeholder="0.00"></label>
+        <div class="field"><label for="receipt-currency">Currency</label><select id="receipt-currency" name="currency" required></select></div>
+      </div>
+      <label class="field">Notes <textarea name="notes" rows="2" maxlength="1000" placeholder="Optional"></textarea></label>
+      <div class="file-field">
+        <label class="field">Receipt photo or PDF <input name="attachment" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif,image/heic,image/heif,application/pdf,.heic,.heif,.pdf" aria-describedby="file-help"></label>
+        <small id="file-help">Optional · image or PDF up to 20 MB</small>
+        <div class="attachment-actions" id="attachment-actions" hidden>
+          <a class="link-button" id="open-attachment" target="_blank" rel="noopener">View attachment</a>
+          <a class="link-button" id="download-attachment" download>Download</a>
+          <button class="link-button" id="remove-attachment" type="button">Remove file</button>
+        </div>
+        <img id="attachment-preview" alt="Receipt attachment" hidden>
+      </div>
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+      <div class="dialog-actions"><button class="button danger" id="delete-receipt" type="button" hidden>Delete receipt</button><button class="button secondary cancel" id="cancel-dialog" type="button">Cancel</button><button class="button primary" id="save-receipt" type="submit">Save receipt</button></div>
+    </form>
+  </dialog>
+  <dialog id="delete-dialog" aria-labelledby="delete-title">
+    <div class="confirm"><h2 id="delete-title">Delete this receipt?</h2><p>This removes the receipt and its attachment from this browser.</p>
+      <form method="dialog" class="dialog-actions"><button class="button secondary" value="cancel">Cancel</button><button class="button destructive" value="delete">Delete receipt</button></form>
+    </div>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script type="module" src="/src/app.js"></script>
+</body>
+</html>

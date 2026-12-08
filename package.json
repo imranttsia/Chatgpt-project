@@ -1,0 +1,19 @@
+{
+  "name": "receipt-stash",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "dependencies": {
+    "@fontsource-variable/fraunces": "^5.2.8",
+    "@fontsource-variable/manrope": "^5.2.8",
+    "lucide": "npm:lucide-static@^0.563.0"
+  },
+  "devDependencies": {
+    "vite": "^7.3.1"
+  }
+}
